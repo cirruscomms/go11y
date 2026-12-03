@@ -34,6 +34,14 @@ func New(ctx context.Context, dbConnStr string) (dbCleaner *Cleaner, fault error
 	}, nil
 }
 
+// NewWithPool creates a new Cleaner instance from a database connection pool
+// Deprecated: Should be using go-kafka audit log transport instead.
+func NewWithPool(pool *pgxpool.Pool) (dbCleaner *Cleaner, fault error) {
+	return &Cleaner{
+		pool: pool,
+	}, nil
+}
+
 // Exec cleans the clears out db records created by the storer that are older than 180 days
 // Deprecated: Should be using go-kafka audit log transport instead.
 func (s *Cleaner) Exec(ctx context.Context) error {
